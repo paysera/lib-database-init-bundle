@@ -19,7 +19,15 @@ jobs:
             symfony: '5.4'
             dbal: '2.13'
             dependencies: lowest
+          - php: '8.1'
+            symfony: '6.4'
+            dbal: '3.x'
+            dependencies: highest
           - php: '8.3'
+            symfony: '7.4'
+            dbal: '3.x'
+            dependencies: highest
+          - php: '8.4'
             symfony: '7.4'
             dbal: '3.x'
             dependencies: highest
@@ -60,6 +68,9 @@ jobs:
       - name: Install highest dependencies
         if: matrix.dependencies == 'highest'
         run: composer update --no-interaction --no-progress
+
+      - name: Show resolved Symfony and DBAL versions
+        run: composer show | grep -E '^(symfony/http-kernel|doctrine/dbal) '
 
       - name: Run tests
         run: vendor/bin/phpunit
