@@ -1,4 +1,4 @@
-lib-database-init-bundle ![](https://travis-ci.org/paysera/lib-database-init-bundle.svg?branch=master)
+lib-database-init-bundle ![](https://github.com/paysera/lib-database-init-bundle/actions/workflows/ci.yml/badge.svg?branch=master)
 ========================
 
 Initializes your database to needed state.
