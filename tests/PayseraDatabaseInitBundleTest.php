@@ -5,6 +5,7 @@ namespace Paysera\Tests;
 
 use Paysera\Bundle\DatabaseInitBundle\Entity\ProcessReport;
 use Paysera\Bundle\DatabaseInitBundle\PayseraDatabaseInitBundle;
+use Paysera\Bundle\DatabaseInitBundle\Service\DatabaseExporter;
 use Paysera\Bundle\DatabaseInitBundle\Service\DatabaseInitializer;
 use Paysera\Tests\Initializer\NamedReportInitializer;
 use PHPUnit\Framework\TestCase;
@@ -19,6 +20,7 @@ class PayseraDatabaseInitBundleTest extends TestCase
             ->register('paysera_database_init.database_initializer', DatabaseInitializer::class)
             ->setPublic(true)
         ;
+        $container->register('paysera_database_init.database_exporter', DatabaseExporter::class);
         // registered in the opposite order to their priorities on purpose
         $container
             ->register('test.initializer.late', NamedReportInitializer::class)

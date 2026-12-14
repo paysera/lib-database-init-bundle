@@ -9,8 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Support for Symfony 6.4 and 7.4
 - Support for `doctrine/dbal` 3
 ### Changed
-- `paysera/lib-dependency-injection` is no longer required; the bundle registers tagged initializers
-and exporters with its own compiler pass, still running initializers from the lowest to the highest priority
+- `paysera/lib-dependency-injection` is required at `^1.5`, its first release that supports Symfony 7.4
 - `symfony/process`, `symfony/filesystem`, `symfony/config` and `symfony/dependency-injection` are now required explicitly
 - On Symfony 7 fixtures are loaded with the plain `Doctrine\Common\DataFixtures\Loader`,
 as `ContainerAwareLoader` was removed from `symfony/doctrine-bridge` 7.0; the container is no longer injected into fixtures there
