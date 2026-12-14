@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## 3.1.0
 ### Added
 - Support for Symfony 6.4 and 7.4
-- Support for `doctrine/dbal` 3
+- Support for `doctrine/dbal` 3, from 3.6
 ### Changed
 - Symfony 5.4 and `doctrine/dbal` 2.13.1 are now the minimum required versions
 - `paysera/lib-dependency-injection` is required at `^1.5`, its first release that supports Symfony 7.4
@@ -17,7 +17,7 @@ as `ContainerAwareLoader` was removed from `symfony/doctrine-bridge` 7.0; the co
 ### Removed
 - The unused `doctrine/annotations` requirement
 ### Fixed
-- Optional parameters are declared explicitly nullable, so PHP 8.4 no longer reports them as deprecated
+- Parameters that default to `null` are declared nullable explicitly, so PHP 8.4 no longer reports them as deprecated
 - `paysera:db-init:init` and `paysera:db-init:export` no longer print empty lines at normal verbosity,
 and no longer fail with a `TypeError` on Symfony 6 and later
 - `paysera:db-init:export -v` no longer fails reading the name of its report
