@@ -31,7 +31,7 @@ class FixturesInitializer implements DatabaseInitializerInterface
         }
     }
 
-    public function initialize(string $initializerName, string $setName = null): ?ProcessReport
+    public function initialize(string $initializerName, ?string $setName = null): ?ProcessReport
     {
         if (count($this->fixturesDirectories) === 0) {
             return null;

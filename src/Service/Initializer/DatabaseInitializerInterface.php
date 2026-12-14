@@ -7,5 +7,5 @@ use Paysera\Bundle\DatabaseInitBundle\Entity\ProcessReport;
 
 interface DatabaseInitializerInterface
 {
-    public function initialize(string $initializerName, string $setName = null): ?ProcessReport;
+    public function initialize(string $initializerName, ?string $setName = null): ?ProcessReport;
 }

@@ -24,7 +24,7 @@ class DatabaseExporter
         $this->exporters[$name] = $exporter;
     }
 
-    public function export(string $name = null): ProcessReport
+    public function export(?string $name = null): ProcessReport
     {
         $messages = [];
         foreach ($this->exporters as $exporterName => $exporter) {

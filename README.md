@@ -97,7 +97,7 @@ and tag your service with `paysera_database_init.initializer`, provide `priority
 #### Run PHPUnit tests
 Starting or switching the dev environment:
 ```
-bin/devenv [7.4,8.0,8.1]
+bin/devenv [7.4,8.0,8.1,8.2,8.3,8.4]
 ```
 Entering php container: 
 ```shell
