@@ -66,7 +66,9 @@ class ExportDatabaseCommand extends Command
                     $message->getMessage()
                 );
             }
-            $output->writeln($text);
+            if ($text !== null) {
+                $output->writeln($text);
+            }
         }
         $output->writeln(sprintf('Total succeeded: <info>%s</info>', $totalSucceeded));
         $output->writeln(sprintf('Total failed: <info>%s</info>', $totalFailed));

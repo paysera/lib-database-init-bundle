@@ -2,9 +2,11 @@
 
 namespace Paysera\Bundle\DatabaseInitBundle\DependencyInjection;
 
+use Doctrine\Common\DataFixtures\Loader as FixturesLoader;
 use Exception;
 use InvalidArgumentException;
 use Paysera\Bundle\DatabaseInitBundle\Service\Exporter\DataExporter;
+use Symfony\Bridge\Doctrine\DataFixtures\ContainerAwareLoader;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
@@ -58,5 +60,13 @@ class PayseraDatabaseInitExtension extends Extension
 
         $loader = new Loader\XmlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.xml');
+
+        // removed in symfony/doctrine-bridge 7.0
+        if (!class_exists(ContainerAwareLoader::class)) {
+            $container->getDefinition('paysera_database_init.fixtures.container_aware_loader')
+                ->setClass(FixturesLoader::class)
+                ->setArguments([])
+            ;
+        }
     }
 }
