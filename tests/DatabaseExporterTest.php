@@ -12,6 +12,7 @@ use Paysera\Bundle\DatabaseInitBundle\Service\DatabaseInitializer;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\MonologBundle\MonologBundle;
 use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Tester\CommandTester;
 
 class DatabaseExporterTest extends BundleTestCase
@@ -113,6 +114,35 @@ class DatabaseExporterTest extends BundleTestCase
         $this->assertSame(
             'Total succeeded: 3' . PHP_EOL . 'Total failed: 0' . PHP_EOL,
             $commandTester->getDisplay()
+        );
+    }
+
+    public function testExportCommandPrintsEachExporterWhenVerbose(): void
+    {
+        $this->databaseInitializer->initialize();
+        $commandTester = new CommandTester($this->application->find('paysera:db-init:export'));
+
+        try {
+            $exitCode = $commandTester->execute([], ['verbosity' => OutputInterface::VERBOSITY_VERBOSE]);
+        } finally {
+            foreach (['structure', 'configuration', 'data'] as $name) {
+                $filepath = $this->structureDirectory . DIRECTORY_SEPARATOR . $name . '.sql';
+                if (file_exists($filepath)) {
+                    unlink($filepath);
+                }
+            }
+        }
+
+        $this->assertSame(0, $exitCode);
+        $this->assertEqualsCanonicalizing(
+            [
+                'export: structure',
+                'export: configuration',
+                'export: data',
+                'Total succeeded: 3',
+                'Total failed: 0',
+            ],
+            explode(PHP_EOL, trim($commandTester->getDisplay()))
         );
     }
 

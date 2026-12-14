@@ -40,6 +40,9 @@ class DatabaseExporter
         }
 
         $report = new ProcessReport();
-        return $report->setMessages($messages);
+        return $report
+            ->setName('export')
+            ->setMessages($messages)
+        ;
     }
 }

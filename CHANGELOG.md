@@ -16,6 +16,7 @@ as `ContainerAwareLoader` was removed from `symfony/doctrine-bridge` 7.0; the co
 ### Fixed
 - `paysera:db-init:init` and `paysera:db-init:export` no longer print empty lines at normal verbosity,
 and no longer fail with a `TypeError` on Symfony 6 and later
+- `paysera:db-init:export -v` no longer fails reading the name of its report
 
 ## 3.0.0
 ### Added
