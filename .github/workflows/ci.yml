@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }}, Symfony ${{ matrix.symfony }}, DBAL ${{ matrix.dbal }} (${{ matrix.dependencies }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '7.4'
+            symfony: '5.4'
+            dbal: '2.13'
+            dependencies: lowest
+          - php: '8.1'
+            symfony: '6.4'
+            dbal: '3.x'
+            dependencies: highest
+          - php: '8.3'
+            symfony: '7.4'
+            dbal: '3.x'
+            dependencies: highest
+          - php: '8.4'
+            symfony: '7.4'
+            dbal: '3.x'
+            dependencies: highest
+
+    services:
+      mysql:
+        image: mysql:5.7
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_DATABASE: test
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli
+          coverage: none
+
+      - name: Install lowest dependencies
+        if: matrix.dependencies == 'lowest'
+        run: composer update --prefer-lowest --prefer-stable --no-interaction --no-progress
+
+      - name: Install highest dependencies
+        if: matrix.dependencies == 'highest'
+        run: composer update --no-interaction --no-progress
+
+      - name: Show resolved Symfony and DBAL versions
+        run: composer show | grep -E '^(symfony/http-kernel|doctrine/dbal) '
+
+      - name: Run tests
+        run: vendor/bin/phpunit
