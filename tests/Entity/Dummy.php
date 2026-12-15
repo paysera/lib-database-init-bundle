@@ -4,29 +4,16 @@ declare(strict_types=1);
 namespace Paysera\Tests\Entity;
 
 use DateTime;
-use Doctrine\ORM\Mapping as ORM;
 
 /**
- * @ORM\Entity()
- * @ORM\Table(name="dummy")
+ * Mapped in tests/Resources/config/doctrine/Dummy.orm.xml
  */
 class Dummy
 {
-    /**
-     * @ORM\Id()
-     * @ORM\Column(type="integer")
-     * @ORM\GeneratedValue()
-     */
     private int $id;
 
-    /**
-     * @ORM\Column(type="string")
-     */
     private string $name;
 
-    /**
-     * @ORM\Column(type="datetime")
-     */
     private DateTime $createdAt;
 
     public function getId(): int

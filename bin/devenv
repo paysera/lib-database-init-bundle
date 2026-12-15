@@ -1,11 +1,11 @@
 #!/bin/sh
 
-VALID_ARGUMENTS="stop enter 7.4 8.0 8.1"
+VALID_ARGUMENTS="stop enter 7.4 8.0 8.1 8.2 8.3 8.4"
 ROOT_DIR="$(dirname "$(readlink -f "$0")")/.."
 
 cd "${ROOT_DIR}" || exit 1
 
-if ! echo "$VALID_ARGUMENTS" | grep -qw "$1"; then
+if ! echo " $VALID_ARGUMENTS " | grep -qF " $1 "; then
   echo "Argument is missing or invalid. Valid arguments are [$VALID_ARGUMENTS]."
   exit 1
 fi

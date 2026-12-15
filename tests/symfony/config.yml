@@ -1,7 +1,7 @@
 framework:
     secret: test
     session:
-        storage_id: session.storage.mock_file
+        storage_factory_id: session.storage.factory.mock_file
 
 monolog:
     handlers:
@@ -28,8 +28,8 @@ doctrine:
         auto_generate_proxy_classes: true
         mappings:
             Dummy:
-                type: annotation
-                dir: '%kernel.project_dir%/tests/Entity'
+                type: xml
+                dir: '%kernel.project_dir%/tests/Resources/config/doctrine'
                 prefix: Paysera\Tests\Entity
                 is_bundle: false
 doctrine_migrations:

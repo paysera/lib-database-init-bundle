@@ -11,6 +11,7 @@ use Paysera\Bundle\DatabaseInitBundle\Service\DatabaseInitializer;
 use Paysera\Tests\Entity\Dummy;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Tester\CommandTester;
 use Paysera\Bundle\DatabaseInitBundle\PayseraDatabaseInitBundle;
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Symfony\Bundle\MonologBundle\MonologBundle;
@@ -87,5 +88,18 @@ class DatabaseInitializerTest extends BundleTestCase
 
         $countManaged = $this->entityManager->getRepository(Dummy::class)->findAll();
         $this->assertCount(2, $countManaged);
+    }
+
+    public function testInitCommandPrintsOnlyTotalsAtNormalVerbosity(): void
+    {
+        $commandTester = new CommandTester($this->application->find('paysera:db-init:init'));
+
+        $exitCode = $commandTester->execute([]);
+
+        $this->assertSame(0, $exitCode);
+        $this->assertSame(
+            'Total succeeded: 4' . PHP_EOL . 'Total failed: 0' . PHP_EOL,
+            $commandTester->getDisplay()
+        );
     }
 }

@@ -26,7 +26,7 @@ class DatabaseInitializer
     /**
      * @return ProcessReport[]
      */
-    public function initialize(string $initializerName = null, string $setName = null): array
+    public function initialize(?string $initializerName = null, ?string $setName = null): array
     {
         $reports = [];
         foreach ($this->initializers as $name => $initializer) {

@@ -36,7 +36,7 @@ class SqlInitializer implements DatabaseInitializerInterface
         }
     }
 
-    public function initialize(string $initializerName, string $setName = null): ?ProcessReport
+    public function initialize(string $initializerName, ?string $setName = null): ?ProcessReport
     {
         if (count($this->sqlDirectories) === 0) {
             return null;
